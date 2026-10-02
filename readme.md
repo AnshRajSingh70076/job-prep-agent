@@ -270,6 +270,5 @@ job-prep-agent/
 
 - FastAPI backend and a React frontend (later)
 - Resume vs JD scoring with structured output
-- Mock interview mode with scored answers
 - Save memory on an interval, not only at exit
 - Docker Compose setup (app + Redis)
