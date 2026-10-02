@@ -1,0 +1,15 @@
+langchain-core
+langchain-groq
+langchain-community
+langchain-huggingface
+langchain-text-splitters
+langchain-mcp-adapters
+mcp
+langgraph
+langgraph-checkpoint-sqlite
+aiosqlite
+redis
+python-dotenv
+faiss-cpu
+pypdf
+pymupdf

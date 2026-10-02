@@ -1,0 +1,20 @@
+# secrets
+.env
+ 
+# runtime data (private: chats, resumes, embeddings)
+checkpoints.db
+checkpoints.db-*
+data/
+vectorstore/
+ 
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+ 
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+ 
