@@ -1,20 +1,21 @@
-# secrets
+# secrets (.env.example is kept on purpose)
 .env
- 
+.env.*
+!.env.example
+
 # runtime data (private: chats, resumes, embeddings)
 checkpoints.db
 checkpoints.db-*
 data/
 vectorstore/
- 
+
 # python
 __pycache__/
 *.pyc
 venv/
 .venv/
- 
+
 # editors / OS
 .vscode/
 .idea/
 .DS_Store
- 

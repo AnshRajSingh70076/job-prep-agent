@@ -1,0 +1,29 @@
+# secrets and private data - never sent to the build
+.env
+.env.*
+!.env.example
+data/
+vectorstore/
+checkpoints.db
+checkpoints.db-*
+checkpoints.db
+
+*.pdf
+
+# git and tooling
+.git
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+
+# python build junk
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# docker files themselves
+Dockerfile
+docker-compose.yml
+.dockerignore

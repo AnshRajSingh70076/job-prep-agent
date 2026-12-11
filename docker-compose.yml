@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    image: rajs1661/job-prep-agent:latest
+    stdin_open: true   # the app is an interactive CLI
+    tty: true
+    env_file:
+      - .env           # secrets are read at run time, never baked into the image
+    environment:
+      # override the local REDIS_URL from .env so the app reaches the redis service
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./data:/app/data                    # resumes, JDs (private)
+      - ./vectorstore:/app/vectorstore      # FAISS indexes (private)
+      - ./checkpoints.db:/app/checkpoints.db  # chat history (private)
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: "no"
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  redis-data:
