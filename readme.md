@@ -221,6 +221,28 @@ Some things to try:
 
 ---
 
+### Run with Docker
+
+You need Docker Desktop and a Groq API key. The compose file starts the app and Redis together.
+
+```bash
+cp .env.example .env            # then fill in your keys
+mkdir -p data vectorstore       # if they don't exist yet
+# create an empty checkpoints.db file if it doesn't exist yet
+docker compose run --rm app
+```
+
+Or skip the build and pull the published image first:
+
+```bash
+docker pull rajs1661/job-prep-agent:latest
+docker compose run --rm app
+```
+
+Your `.env`, `data/`, `vectorstore/` and `checkpoints.db` stay on your machine. They are mounted into the container, not copied into the image. The first time you run it, enter `/app/data/resume.pdf` and `/app/data/jd.pdf` at the prompts, after copying those files into `data/`.
+
+---
+
 ## Where data lives
 
 | What | Where |
@@ -247,6 +269,9 @@ job-prep-agent/
 ├── check.py         # debug helper: print checkpoints.db rows
 ├── requirements.txt
 ├── .env.example
+├── .dockerignore
+├── Dockerfile
+├── docker-compose.yml
 └── .gitignore
 ```
 
@@ -270,5 +295,5 @@ job-prep-agent/
 
 - FastAPI backend and a React frontend (later)
 - Resume vs JD scoring with structured output
+- Mock interview mode with scored answers
 - Save memory on an interval, not only at exit
-- Docker Compose setup (app + Redis)
